@@ -1,14 +1,18 @@
+import { useHistory } from 'react-router-dom';
 import snakeImage from '../assets/images/snake.svg'
 import Button from '../components/buttons/button';
 import { UseAuth } from '../hooks/useAuth';
 
 export function Home() {
+    const history = useHistory();
     const { user, signInWithGoogle } = UseAuth();
 
     async function loginGame() {
         if (!user) {
             await signInWithGoogle();
         }
+
+        history.push('/game');
     }
 
     return (

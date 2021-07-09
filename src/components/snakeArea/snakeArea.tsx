@@ -1,12 +1,13 @@
 import { SnakeAreaStyle } from "./snakeArea.styled";
+import { WrapperSnakeAreaStyle } from "./wrapper.styled";
 
 const SnakeArea: React.FC = (props) => {
     return (
-        <SnakeAreaStyle>
-            <div>
+        <WrapperSnakeAreaStyle>
+            <SnakeAreaStyle>
                 {props.children}
-            </div>
-        </SnakeAreaStyle>
+            </SnakeAreaStyle>
+        </WrapperSnakeAreaStyle>
     );
 }
 
