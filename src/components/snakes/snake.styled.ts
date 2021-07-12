@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { ISnakeProps } from "../../interfaces/props/iSnake";
 
-export const SnakeStyle = styled.div<ISnakeProps>`
+export const SnakeStyle = styled.div<[]>`
     position: absolute;
     width: 2% !important;
     height: 2% !important;
@@ -9,6 +9,6 @@ export const SnakeStyle = styled.div<ISnakeProps>`
     border: 2px solid #189191;
     z-index: 2;
     border-radius: 50%;
-    left: ${p => p.left}%;
-    top: ${p => p.top}%;
+    left: ${p => p[0]}%;
+    top: ${p => p[1]}%;
 `;

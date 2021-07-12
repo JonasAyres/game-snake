@@ -1,76 +1,75 @@
-import { useState } from "react";
+import { Component, useState } from "react";
 import { useHistory } from "react-router-dom";
 import Snake from "../components/snakes/snake";
 import { UseAuth } from "../hooks/useAuth";
 import InitialState from "../models/initialState";
 import { GamePanelStyled } from "../styles/gamePanel";
+import { Home } from "./Home";
 
-export function Game() {
-    const history = useHistory();
-    const { user, signInWithGoogle } = UseAuth();
-    if (!user) {
-        history.push('/');
+// const history = useHistory();
+
+
+const initialState = {
+    direction: 'RIGHT',
+    speed: 2000,
+    snakeDots: [
+        [0, 0],
+        [2, 0],
+        [4, 0]
+    ]
+};
+class Game extends Component {
+    state = initialState;
+    // history = history
+    // userLogado = () => {
+    //     const { user, signInWithGoogle } = UseAuth();
+    //     if (!user) {
+    //         history.push('/');
+    //     }
+    // }
+
+    componentDidMount() {
+        setInterval(this.moveSnake, this.state.speed)
+        //this.userLogado();
     }
 
-    const initialState = {
-        direction: 'RIGHT',
-        speed: 2000,
-        snakeDots: [
-            {
-                left: 0,
-                top: 0
-            },
-            {
-                left: 2,
-                top: 0
-            },
-            {
-                left: 4,
-                top: 0
-            }
-        ]
-    };
 
-    const [state, setState] = useState<InitialState>(initialState);
 
-    async function moveSnake() {
-        let dots = [...state.snakeDots];
+    // const [state, setState] = useState<InitialState>(initialState);
+
+    moveSnake = () => {
+        let dots = [...this.state.snakeDots];
         let head = dots[dots.length - 1];
-        switch (state.direction) {
+        switch (this.state.direction) {
             case 'RIGHT':
-                head.left += 2;
-                head.top = head.top;
+                head = [head[0] + 2, head[1]];
                 break;
             case 'LEFT':
-                head.left -= 2;
-                head.top = head.top;
+                head = [head[0] - 2, head[1]];
                 break;
             case 'DOWN':
-                head.left = head.left;
-                head.top += 2;
+                head = [head[0], head[1] + 2];
                 break;
             case 'UP':
-                head.left = head.left;
-                head.top -= 2;
+                head = [head[0], head[1] - 2];
                 break;
         }
         dots.push(head);
         dots.shift();
-        setState({
-            direction: state.direction,
-            speed: state.speed,
+        this.setState({
             snakeDots: dots
         });
     }
 
-    setInterval(moveSnake, state.speed);
+    // setInterval(moveSnake, state.speed);
 
-
-    return (
-        <GamePanelStyled>
-            <Snake {...state.snakeDots[0]} />
-            <Snake {...state.snakeDots[1]} />
-            <Snake {...state.snakeDots[2]} />
-        </GamePanelStyled>
-    );
+    render() {
+        return (
+            <GamePanelStyled>
+                <Snake {...this.state} />
+            </GamePanelStyled>
+        );
+    }
 }
+
+export default Game;
