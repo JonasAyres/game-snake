@@ -1,6 +1,7 @@
 import { useHistory } from 'react-router-dom';
 import snakeImage from '../assets/images/snake.svg'
 import Button from '../components/buttons/button';
+import SnakeArea from '../components/snakeArea/snakeArea';
 import { UseAuth } from '../hooks/useAuth';
 
 export function Home() {
@@ -15,15 +16,19 @@ export function Home() {
         history.push('/game');
     }
 
+    async function placar() {
+        history.push('/placar');
+    }
+
     return (
-        <>
+        <SnakeArea>
             <img src={snakeImage} alt="Snake" />
             <Button function={loginGame}>
                 Novo Jogo
             </Button>
-            <Button>
+            <Button function={placar}>
                 Placar
             </Button>
-        </>
+        </SnakeArea>
     );
 }

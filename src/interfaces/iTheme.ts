@@ -1,5 +1,6 @@
 export interface ITheme {
     colors: {
+        color: string;
         primary: string;
         secondary: string;
     },

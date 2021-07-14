@@ -1,5 +1,6 @@
 export const DefaultTheme = {
     colors: {
+        color: 'aqua',
         primary: '#141526',
         secondary: '#003408',
     },
