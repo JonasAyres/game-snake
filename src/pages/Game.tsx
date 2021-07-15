@@ -4,6 +4,7 @@ import Food from "../components/foods/food";
 import SuperFood from "../components/foods/superFood";
 import Snake from "../components/snakes/snake";
 import { IFoodProps } from "../interfaces/props/iFood";
+import { ISnakeProps } from "../interfaces/props/iSnake";
 import AuthContext from "../models/authContext";
 import { database } from "../services/firebase";
 import { GamePanelStyled } from "../styles/gamePanel";
@@ -19,6 +20,8 @@ const gerarCoordenadaAleatoria = () => {
     }
     return iFood;
 };
+
+let mudarDirecao = false;
 
 const initialState = {
     food: gerarCoordenadaAleatoria(),
@@ -80,36 +83,41 @@ class Game extends Component<AuthContext> {
         this.setState({
             snakeDots: dots
         });
+        mudarDirecao = false;    
     }
 
     onKeyDown = (e: any) => {
         e = e || window.event;
-        switch (e.keyCode) {
-            case 38:
-                if (this.state.direction == 'UP' && this.state.speed > 150) {
-                    this.speed = this.state.speed - 20;
-                }
-                if(this.state.direction != 'DOWN')this.setState({ direction: 'UP' });               
-                break;
-            case 40:
-                if (this.state.direction == 'DOWN' && this.state.speed > 150) {
-                    this.speed = this.state.speed - 20;
-                }
-                if(this.state.direction != 'UP')this.setState({ direction: 'DOWN' });
-                break;
-            case 37:
-                if (this.state.direction == 'LEFT' && this.state.speed > 150) {
-                    this.speed = this.state.speed - 20;
-                }
-                if(this.state.direction != 'RIGHT')this.setState({ direction: 'LEFT' });
-                break;
-            case 39:
-                if (this.state.direction == 'RIGHT' && this.state.speed > 150) {
-                    this.speed = this.state.speed - 20;
-                }
-                if(this.state.direction != 'LEFT')this.setState({ direction: 'RIGHT' });
-                break;
+        if(!mudarDirecao)
+        {
+            switch (e.keyCode) {
+                case 38:
+                    if (this.state.direction == 'UP' && this.state.speed > 150) {
+                        this.speed = this.state.speed - 20;
+                    }
+                    if(this.state.direction != 'DOWN')this.setState({ direction: 'UP' }); mudarDirecao = true;               
+                    break;
+                case 40:
+                    if (this.state.direction == 'DOWN' && this.state.speed > 150) {
+                        this.speed = this.state.speed - 20;
+                    }
+                    if(this.state.direction != 'UP')this.setState({ direction: 'DOWN' }); mudarDirecao = true;
+                    break;
+                case 37:
+                    if (this.state.direction == 'LEFT' && this.state.speed > 150) {
+                        this.speed = this.state.speed - 20;
+                    }
+                    if(this.state.direction != 'RIGHT')this.setState({ direction: 'LEFT' }); mudarDirecao = true;
+                    break;
+                case 39:
+                    if (this.state.direction == 'RIGHT' && this.state.speed > 150) {
+                        this.speed = this.state.speed - 20;
+                    }
+                    if(this.state.direction != 'LEFT')this.setState({ direction: 'RIGHT' }); mudarDirecao = true;
+                    break;
+            }           
         }
+        
     }
 
     checkSpeedAlter() {
@@ -124,7 +132,8 @@ class Game extends Component<AuthContext> {
     checkIfHit() {
         let head = this.state.snakeDots[this.state.snakeDots.length - 1];
         let snake = [...this.state.snakeDots];       
-        if (head[0] >= 100 || head[1] >= 100 || head[0] < 0 || head[1] < 0) {
+        if (head[0] > 100 || head[1] > 100 || head[0] < -3 || head[1] < -3) {
+            console.log(head)
             this.GameOver("Bateu na borda");
         }
        
@@ -137,6 +146,15 @@ class Game extends Component<AuthContext> {
         })
     }
 
+    public checkIsEmpty(snake: number[][], nextFood: IFoodProps): boolean{
+        let isEmpty = true
+        snake.forEach(dot => {
+            if(nextFood.left == dot[0] && nextFood.top == dot[1]) isEmpty = false;
+        });
+
+        return isEmpty;
+    }
+
     checkFood() {
         let cabecaSnake = this.state.snakeDots[this.state.snakeDots.length - 1];
         let food = this.state.food;
@@ -146,11 +164,17 @@ class Game extends Component<AuthContext> {
         if (cabecaSnake[0] == food.left && cabecaSnake[1] == food.top) {
             this.increaseSnake(1);
             this.checkPoints(1);
+            while(!this.checkIsEmpty(snake, nextFood)){
+                nextFood = gerarCoordenadaAleatoria()
+            }
             this.setState({
-                food: gerarCoordenadaAleatoria()
+                food: nextFood
             });
             
             if((this.state.snakeDots.length +1 ) % 10 === 0){
+                while(!this.checkIsEmpty(snake, nextFood)){
+                    nextFood = gerarCoordenadaAleatoria()
+                }
                 this.setState({
                     superFood: gerarCoordenadaAleatoria()
                 })
