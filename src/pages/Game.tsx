@@ -1,19 +1,12 @@
-import { Component, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { Component } from "react";
 import swal from "sweetalert";
-import state from "sweetalert/typings/modules/state";
-import food from "../components/foods/food";
 import Food from "../components/foods/food";
 import SuperFood from "../components/foods/superFood";
 import Snake from "../components/snakes/snake";
-import { UseAuth } from "../hooks/useAuth";
 import { IFoodProps } from "../interfaces/props/iFood";
 import AuthContext from "../models/authContext";
-import InitialState from "../models/initialState";
-import User from "../models/User";
 import { database } from "../services/firebase";
 import { GamePanelStyled } from "../styles/gamePanel";
-import { Home } from "./Home";
 
 const gerarCoordenadaAleatoria = () => {
     let min = 1;

@@ -9,4 +9,9 @@ export const PlacarAreaStyle = styled.main`
     justify-content: center;
     flex-direction: column;
     gap: 15px;
+
+    > span {
+        display: flex;
+        flex-direction: row ;
+    }
 `;
