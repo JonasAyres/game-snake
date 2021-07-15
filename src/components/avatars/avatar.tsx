@@ -3,18 +3,20 @@ import AvatarStyle from "./avatar.styled";
 
 const Avatar: React.FC<PointsModel> = (props) => {
     return (
-        <AvatarStyle>
+        <AvatarStyle {...props}>
             <img src={props.avatarUrl} alt={props.nome} />
             <span>
                 <h5>{props.nome}</h5>
-                <span>
+                <h6>
                     {props.points} Pontos
+                </h6>
+            </span>
+            <div>
+                <span>
+                    {"Nivel"}
+                    <h3>{props.nivel}</h3>
                 </span>
-            </span>
-            <span>
-                {"Nivel"}
-                <h3>{props.nivel}</h3>
-            </span>
+            </div>
         </AvatarStyle>
     );
 }

@@ -9,10 +9,10 @@ export function Placar() {
     const [points, setPoints] = useState<PointsModel[]>([]);
 
     function compareItens(firstvalue: any, secondvalue: any) {
-        if (firstvalue.points > secondvalue.points) {
+        if (firstvalue.points < secondvalue.points) {
             return 1;
         }
-        if (firstvalue.points < secondvalue.points) {
+        if (firstvalue.points > secondvalue.points) {
             return -1;
         }
         return 0;
@@ -31,7 +31,8 @@ export function Placar() {
                     avatarUrl: value.avatarUrl,
                     nivel: value.nivel,
                     nome: value.nome,
-                    points: value.points
+                    points: value.points,
+                    indice: 0
                 }
             });
 
@@ -50,6 +51,7 @@ export function Placar() {
         <PlacarArea>
             <>
                 {points.map((user, i) => {
+                    user.indice = i;
                     return (
                         <Avatar {...user} key={i} />
                         // <div>

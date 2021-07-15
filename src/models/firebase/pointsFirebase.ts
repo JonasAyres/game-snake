@@ -4,6 +4,7 @@ type PointsFirebase = Record<string, {
     nivel: number;
     nome: string;
     points: number;
+    indices?: number;
 }>;
 
 export default PointsFirebase;

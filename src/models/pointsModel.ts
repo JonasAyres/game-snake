@@ -4,6 +4,7 @@ type PointsModel = {
     nivel: number;
     nome: string;
     points: number;
+    indice: number;
 };
 
 export default PointsModel;
