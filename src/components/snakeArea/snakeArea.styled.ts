@@ -10,6 +10,7 @@ export const SnakeAreaStyle = styled.div`
     padding: 1rem;
     border: 2px solid #2ad8d6;
     border-radius: 6px;
+    overflow: hidden;
 
     > img {
         max-height: 30rem;
