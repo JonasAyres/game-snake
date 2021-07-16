@@ -59,6 +59,7 @@ class Game extends Component<AuthContext> {
         //this.userLogado();
         this.startGame();
         this.pauseGame();
+        alert(this.props.modernGame);
     }
 
     componentDidUpdate() {

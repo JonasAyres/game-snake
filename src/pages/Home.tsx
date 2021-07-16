@@ -13,8 +13,17 @@ export function Home() {
             await signInWithGoogle();
         }
 
-        history.push('/game');
+        history.push('/game', {modern: false});
     }
+
+    async function loginGameModerno() {
+        if (!user) {
+            await signInWithGoogle();
+        }
+
+        history.push('/game', {modern: true});
+    }
+
 
     async function placar() {
         history.push('/placar');
@@ -26,7 +35,7 @@ export function Home() {
             <Button useAnimation function={loginGame}>
                 Novo Jogo Classico
             </Button>
-            <Button function={loginGame}>
+            <Button function={loginGameModerno}>
                 Novo Jogo
             </Button>
             <Button function={placar}>
