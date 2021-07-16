@@ -50,8 +50,12 @@ export function AuthProvider(props: AuthContextProp) {
         }
     };
 
-    async function returnHistory() {
-        history.push('/');
+    async function returnHistory(local?: string) {
+        if (local) {
+            history.push(local);
+        } else {
+            history.push('/');
+        }
     }
 
     return (

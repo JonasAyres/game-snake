@@ -13,9 +13,13 @@ export const SnakeAreaStyle = styled.div`
     overflow: hidden;
 
     > img {
-        max-height: 30rem;
+        max-height: 20rem;
         width: auto;
         align-self: center;
         margin: 4rem;
     }
+
+    @media(max-height: 800px) {
+        max-height: 600px !important;
+  }
 `;
