@@ -1,11 +1,5 @@
 import styled, { keyframes } from "styled-components";
-
-type TempTeste = {
-    ponto: number[]
-    prop: any
-}
-
-export default TempTeste;
+import SnakeProp from "../../models/props/snakeProp";
 
 const SnakeAnimation = (props: any) => keyframes`
     from {background-color: ${props.prop.superSnake ? "#FAFA00" : "#2dd3d3"}}
@@ -14,7 +8,7 @@ const SnakeAnimation = (props: any) => keyframes`
     to {color: ${!props.prop.superSnake ? "#189191" : "#189191"}}
 `;
 
-export const SnakeStyle = styled.div<TempTeste>`
+export const SnakeStyle = styled.div<SnakeProp>`
     position: absolute;
     width: 2% !important;
     height: 2% !important;

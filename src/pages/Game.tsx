@@ -58,6 +58,7 @@ class Game extends Component<AuthContext> {
     componentDidMount() {
         //this.userLogado();
         this.startGame();
+        this.pauseGame();
     }
 
     componentDidUpdate() {
@@ -136,11 +137,14 @@ class Game extends Component<AuthContext> {
                 superSnakeCount: --this.state.superSnakeCount,
                 superSnake: true
             });
+            
+            
         }
         else {
             this.setState({
                 superSnake: false
             });
+            
         }
     }
 
@@ -193,6 +197,7 @@ class Game extends Component<AuthContext> {
             });
 
             if ((this.state.snakeDots.length + 1) % 15 === 0) {
+                    nextFood = gerarCoordenadaAleatoria();
                 while (!this.checkIsEmpty(snake, nextFood)) {
                     nextFood = gerarCoordenadaAleatoria()
                 }
