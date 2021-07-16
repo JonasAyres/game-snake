@@ -1,6 +1,7 @@
 import { Component } from "react";
 import { Redirect, useHistory } from "react-router-dom";
 import swal from "sweetalert";
+import Button from "../components/buttons/button";
 import Food from "../components/foods/food";
 import SuperFood from "../components/foods/superFood";
 import Snake from "../components/snakes/snake";
@@ -9,6 +10,7 @@ import { ISnakeProps } from "../interfaces/props/iSnake";
 import AuthContext from "../models/authContext";
 import { database } from "../services/firebase";
 import { GamePanelStyled } from "../styles/gamePanel";
+import { PlacarCanto } from "../styles/placarCanto";
 
 const gerarCoordenadaAleatoria = () => {
     let min = 1;
@@ -26,7 +28,7 @@ let mudarDirecao = false;
 
 const initialState = {
     food: gerarCoordenadaAleatoria(),
-    superFood: {left: -10, top: -10},
+    superFood: { left: -10, top: -10 },
     superSnake: false,
     superSnakeCount: 0,
     intervalId: 0,
@@ -62,7 +64,7 @@ class Game extends Component<AuthContext> {
         this.checkSpeedAlter();
         this.checkIfHit();
         this.checkFood();
-        if(!mudarDirecao){
+        if (!mudarDirecao) {
             document.onkeydown = this.onKeyDown;
         }
     }
@@ -70,7 +72,7 @@ class Game extends Component<AuthContext> {
     moveSnake = () => {
 
         this.checkSuperSnake();
-        
+
         let dots = [...this.state.snakeDots];
         let head = dots[dots.length - 1];
         switch (this.state.direction) {
@@ -103,40 +105,39 @@ class Game extends Component<AuthContext> {
                     if (this.state.direction == 'UP' && this.state.speed > 150) {
                         this.speed = this.state.speed - 20;
                     }
-                    if(this.state.direction != 'DOWN')this.setState({ direction: 'UP' }); mudarDirecao = true; document.onkeydown = null;               
+                    if (this.state.direction != 'DOWN') this.setState({ direction: 'UP' }); mudarDirecao = true; document.onkeydown = null;
                     break;
                 case 40:
                     if (this.state.direction == 'DOWN' && this.state.speed > 150) {
                         this.speed = this.state.speed - 20;
                     }
-                    if(this.state.direction != 'UP')this.setState({ direction: 'DOWN' }); mudarDirecao = true; document.onkeydown = null;
+                    if (this.state.direction != 'UP') this.setState({ direction: 'DOWN' }); mudarDirecao = true; document.onkeydown = null;
                     break;
                 case 37:
                     if (this.state.direction == 'LEFT' && this.state.speed > 150) {
                         this.speed = this.state.speed - 20;
                     }
-                    if(this.state.direction != 'RIGHT')this.setState({ direction: 'LEFT' }); mudarDirecao = true; document.onkeydown = null;
+                    if (this.state.direction != 'RIGHT') this.setState({ direction: 'LEFT' }); mudarDirecao = true; document.onkeydown = null;
                     break;
                 case 39:
                     if (this.state.direction == 'RIGHT' && this.state.speed > 150) {
                         this.speed = this.state.speed - 20;
                     }
-                    if(this.state.direction != 'LEFT')this.setState({ direction: 'RIGHT' }); mudarDirecao = true; document.onkeydown = null;
+                    if (this.state.direction != 'LEFT') this.setState({ direction: 'RIGHT' }); mudarDirecao = true; document.onkeydown = null;
                     break;
             }
         }
 
     }
 
-    checkSuperSnake(){
-        if(this.state.superSnakeCount > 0 && this.state.superSnakeCount <= 150){
+    checkSuperSnake() {
+        if (this.state.superSnakeCount > 0 && this.state.superSnakeCount <= 150) {
             this.setState({
                 superSnakeCount: --this.state.superSnakeCount,
                 superSnake: true
-            });           
+            });
         }
-        else
-        {
+        else {
             this.setState({
                 superSnake: false
             });
@@ -170,7 +171,7 @@ class Game extends Component<AuthContext> {
 
     public checkIsEmpty(snake: number[][], nextFood: IFoodProps): boolean {
         let isEmpty = true
-        if(snake.find(dot => nextFood.left == dot[0] && nextFood.top == dot[1])) isEmpty = false;
+        if (snake.find(dot => nextFood.left == dot[0] && nextFood.top == dot[1])) isEmpty = false;
         return isEmpty;
     }
 
@@ -184,15 +185,15 @@ class Game extends Component<AuthContext> {
         if (cabecaSnake[0] == food.left && cabecaSnake[1] == food.top) {
             this.increaseSnake();
             this.checkPoints();
-            while(!this.checkIsEmpty(snake, nextFood)){
+            while (!this.checkIsEmpty(snake, nextFood)) {
                 nextFood = gerarCoordenadaAleatoria()
             }
             this.setState({
                 food: nextFood,
             });
-            
-            if((this.state.snakeDots.length +1 ) % 15 === 0){
-                while(!this.checkIsEmpty(snake, nextFood)){
+
+            if ((this.state.snakeDots.length + 1) % 15 === 0) {
+                while (!this.checkIsEmpty(snake, nextFood)) {
                     nextFood = gerarCoordenadaAleatoria()
                 }
                 this.setState({
@@ -200,14 +201,14 @@ class Game extends Component<AuthContext> {
                 })
             }
 
-            if((this.state.snakeDots.length -2) % 15 === 0){
+            if ((this.state.snakeDots.length - 2) % 15 === 0) {
                 this.setState({
                     superFood: { left: -10, top: -10 }
                 })
             }
         }
         if (cabecaSnake[0] == superFood.left && cabecaSnake[1] == superFood.top) {
-            this.setState({superSnakeCount: 150});
+            this.setState({ superSnakeCount: 150 });
             this.increaseSnake();
             this.checkPoints();
             this.setState({
@@ -231,7 +232,7 @@ class Game extends Component<AuthContext> {
     checkPoints() {
         this.setState({ nivel: this.state.nivel + 1 });
         let multiplicador = 1;
-        if(this.state.superSnake)multiplicador = 2;
+        if (this.state.superSnake) multiplicador = 2;
         if (this.state.points == 0) {
             this.setState({ points: this.state.points + (2 * multiplicador) });
         }
@@ -249,15 +250,14 @@ class Game extends Component<AuthContext> {
     increaseSnake() {
         let novaSnake = [...this.state.snakeDots];
         let ultimaPosicao = [this.state.snakeDots[0][0], this.state.snakeDots[0][1]];
-        
-        if(this.state.superSnake)
-        {
+
+        if (this.state.superSnake) {
             novaSnake.unshift(ultimaPosicao, ultimaPosicao);
         }
         else {
             novaSnake.unshift(ultimaPosicao);
         }
-        
+
         this.setState({
             snakeDots: novaSnake
         });
@@ -266,6 +266,10 @@ class Game extends Component<AuthContext> {
             this.setState({ speed: this.state.speed - 10 });
         }
 
+    }
+
+    async pauseGame() {
+        clearInterval(this.state.intervalId);
     }
 
     private GameOver(mensagem: string) {
@@ -279,13 +283,10 @@ class Game extends Component<AuthContext> {
             title: "Game Over!!",
             text: mensagem,
             icon: "error",
-            buttons: ["Cancelar", "Tentar novamente!"],
+            buttons: ["Cancelar", "Placar!"],
         }).then((willDelete) => {
             if (willDelete) {
-                this.setState(
-                    initialState
-                );
-                this.startGame();
+                this.props.returnHistory("/placar");
             } else {
                 this.props.returnHistory();
             }
@@ -295,7 +296,10 @@ class Game extends Component<AuthContext> {
     render() {
         return (
             <GamePanelStyled>
-                <h1>{this.state.points}</h1>
+                {/* <Button function={this.pauseGame}>
+                    Pause
+                </Button> */}
+                <PlacarCanto>{this.state.points}</PlacarCanto>
                 <Snake {...this.state} />
                 <Food {...this.state.food} />
                 <SuperFood {...this.state.superFood} />
