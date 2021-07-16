@@ -4,12 +4,12 @@ import { UseAuth } from "../hooks/useAuth";
 import Game from "./Game";
 
 export function GameAutenticacao() {
-    const history = useHistory();
-    const { user, signInWithGoogle } = UseAuth();
+    const { user, signInWithGoogle, returnHistory } = UseAuth();
 
     if (!user) {
-        history.push('/');
+        returnHistory();
     }
+
 
     return (
         <SnakeArea>

@@ -1,10 +1,12 @@
 export interface ITheme {
     colors: {
         color: string;
+        snakeColor: string;
         primary: string;
         secondary: string;
+        transparent: string;
     },
-    ranks:{
+    ranks: {
         first: string;
         second: string;
         third: string;

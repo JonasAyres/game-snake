@@ -4,11 +4,13 @@ import AuthContextModel from "../models/authContext"
 import User from "../models/User";
 import { auth } from "../services/firebase";
 import firebase from "firebase";
+import { useHistory } from "react-router-dom";
 
 export const AuthContext = createContext({} as AuthContextModel);
 
 export function AuthProvider(props: AuthContextProp) {
     const [user, setUser] = useState<User>();
+    const history = useHistory();
 
     useEffect(() => {
         const jaLogado = auth.onAuthStateChanged(user => {
@@ -48,8 +50,12 @@ export function AuthProvider(props: AuthContextProp) {
         }
     };
 
+    async function returnHistory() {
+        history.push('/');
+    }
+
     return (
-        <AuthContext.Provider value={{ user, signInWithGoogle }} >
+        <AuthContext.Provider value={{ user, signInWithGoogle, returnHistory }} >
             {props.children}
         </AuthContext.Provider>
     );
