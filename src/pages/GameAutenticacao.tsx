@@ -9,7 +9,7 @@ export function GameAutenticacao(props?: any) {
     var state = UseAuth();
     const paramGame = props.location.state;
 
-    if(paramGame != undefined){
+    if (paramGame != undefined) {
         state.modernGame = paramGame.modern;
     }
 
@@ -17,9 +17,12 @@ export function GameAutenticacao(props?: any) {
         returnHistory();
     }
 
+    state.alterSuperBorder().then(
+        x => { state.superBorda = x },
+    );
 
     return (
-        <SnakeArea>
+        <SnakeArea {...state.superBorda}>
             <Game {...state} />
         </SnakeArea>
     );

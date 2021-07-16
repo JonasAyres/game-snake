@@ -12,6 +12,8 @@ export function AuthProvider(props: AuthContextProp) {
     const [user, setUser] = useState<User>();
     const history = useHistory();
 
+    let superBordaState: boolean = false
+
     useEffect(() => {
         const jaLogado = auth.onAuthStateChanged(user => {
             if (user) {
@@ -58,8 +60,16 @@ export function AuthProvider(props: AuthContextProp) {
         }
     }
 
+    async function alterSuperBorder(superBorder?: boolean) {
+        console.log(superBorder);
+        if (superBorder != undefined) {
+            superBordaState = superBorder
+        }
+        return superBordaState;
+    }
+
     return (
-        <AuthContext.Provider value={{ user, signInWithGoogle, returnHistory }} >
+        <AuthContext.Provider value={{ user, signInWithGoogle, returnHistory, alterSuperBorder }} >
             {props.children}
         </AuthContext.Provider>
     );

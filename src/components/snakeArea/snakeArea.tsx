@@ -1,10 +1,12 @@
+import superSnakeBorderProp from "../../models/props/superSnakeBorderProp";
 import { SnakeAreaStyle } from "./snakeArea.styled";
 import { WrapperSnakeAreaStyle } from "./wrapper.styled";
 
-const SnakeArea: React.FC = (props) => {
+const SnakeArea: React.FC<superSnakeBorderProp> = (props) => {
+    console.log(props.superBorder);
     return (
         <WrapperSnakeAreaStyle>
-            <SnakeAreaStyle>
+            <SnakeAreaStyle {...props.superBorder}>
                 {props.children}
             </SnakeAreaStyle>
         </WrapperSnakeAreaStyle>

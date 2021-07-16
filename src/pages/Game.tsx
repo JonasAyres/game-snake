@@ -59,13 +59,13 @@ class Game extends Component<AuthContext> {
         //this.userLogado();
         this.startGame();
         this.pauseGame();
-        alert(this.props.modernGame);
     }
 
     componentDidUpdate() {
         this.checkSpeedAlter();
         this.checkIfHit();
         this.checkFood();
+        this.props.alterSuperBorder(true);
         if (!mudarDirecao) {
             document.onkeydown = this.onKeyDown;
         }
@@ -138,14 +138,14 @@ class Game extends Component<AuthContext> {
                 superSnakeCount: --this.state.superSnakeCount,
                 superSnake: true
             });
-            
-            
+
+
         }
         else {
             this.setState({
                 superSnake: false
             });
-            
+
         }
     }
 
@@ -198,7 +198,7 @@ class Game extends Component<AuthContext> {
             });
 
             if ((this.state.snakeDots.length + 1) % 15 === 0) {
-                    nextFood = gerarCoordenadaAleatoria();
+                nextFood = gerarCoordenadaAleatoria();
                 while (!this.checkIsEmpty(snake, nextFood)) {
                     nextFood = gerarCoordenadaAleatoria()
                 }

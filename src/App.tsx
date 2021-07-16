@@ -9,7 +9,7 @@ import { Home } from "./pages/Home";
 import { Placar } from "./pages/Placar";
 import { Global, ThemeProvider, Themes } from "./styles";
 
-class App extends Component {
+class App extends  Component {
   render() {
     return (
       <BrowserRouter>
