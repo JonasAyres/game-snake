@@ -23,8 +23,11 @@ export function Home() {
     return (
         <SnakeArea>
             <img src={snakeImage} alt="Snake" />
-            <Button function={loginGame}>
+            <Button useAnimation function={loginGame}>
                 Novo Jogo
+            </Button>
+            <Button function={loginGame}>
+                Novo Jogo +
             </Button>
             <Button function={placar}>
                 Placar

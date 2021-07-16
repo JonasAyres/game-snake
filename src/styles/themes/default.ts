@@ -1,8 +1,10 @@
 export const DefaultTheme = {
     colors: {
         color: 'aqua',
+        snakeColor: '#fafa00',
         primary: '#141526',
         secondary: '#003408',
+        transparent: 'transparent',
     },
     ranks: {
         first: "#efdd60",
