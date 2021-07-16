@@ -59,7 +59,7 @@ class Game extends Component<AuthContext> {
         //this.userLogado();
         this.startGame();
         this.pauseGame();
-        alert(this.props.modernGame);
+
     }
 
     componentDidUpdate() {
@@ -165,13 +165,15 @@ class Game extends Component<AuthContext> {
             this.GameOver("Bateu na borda");
         }
 
-        head = snake[snake.length - 1];
-        snake.pop();
-        snake.forEach(dot => {
-            if (head[0] == dot[0] && head[1] == dot[1]) {
-                this.GameOver("Bateu na cauda");
-            }
-        })
+        if(!this.props.modernGame){
+            head = snake[snake.length - 1];
+            snake.pop();
+            snake.forEach(dot => {
+                if (head[0] == dot[0] && head[1] == dot[1]) {
+                    this.GameOver("Bateu na cauda");
+                }
+            });
+        }      
     }
 
     public checkIsEmpty(snake: number[][], nextFood: IFoodProps): boolean {
@@ -188,8 +190,8 @@ class Game extends Component<AuthContext> {
         let superFood = this.state.superFood;
 
         if (cabecaSnake[0] == food.left && cabecaSnake[1] == food.top) {
-            this.increaseSnake();
-            this.checkPoints();
+            this.increaseSnake(false);
+            this.checkPoints(false);
             while (!this.checkIsEmpty(snake, nextFood)) {
                 nextFood = gerarCoordenadaAleatoria()
             }
@@ -214,9 +216,9 @@ class Game extends Component<AuthContext> {
             }
         }
         if (cabecaSnake[0] == superFood.left && cabecaSnake[1] == superFood.top) {
-            this.setState({ superSnakeCount: 150 });
-            this.increaseSnake();
-            this.checkPoints();
+            if(this.props.modernGame)this.setState({ superSnakeCount: 150 });         
+            this.increaseSnake(true);
+            this.checkPoints(true);
             this.setState({
                 superFood: { left: -10, top: -10 },
             });
@@ -235,10 +237,13 @@ class Game extends Component<AuthContext> {
 
     }
 
-    checkPoints() {
+    checkPoints(superClassicFood: boolean) {
         this.setState({ nivel: this.state.nivel + 1 });
         let multiplicador = 1;
-        if (this.state.superSnake) multiplicador = 2;
+        if(this.props.modernGame){
+            if (this.state.superSnake) multiplicador = 2;
+        }
+        else if(superClassicFood) multiplicador = 3;
         if (this.state.points == 0) {
             this.setState({ points: this.state.points + (2 * multiplicador) });
         }
@@ -253,9 +258,13 @@ class Game extends Component<AuthContext> {
         }
     }
 
-    increaseSnake() {
+    increaseSnake(superClassicFood: boolean) {
         let novaSnake = [...this.state.snakeDots];
         let ultimaPosicao = [this.state.snakeDots[0][0], this.state.snakeDots[0][1]];
+
+        if(!this.props.modernGame && superClassicFood){
+            novaSnake.unshift(ultimaPosicao, ultimaPosicao, ultimaPosicao);
+        }
 
         if (this.state.superSnake) {
             novaSnake.unshift(ultimaPosicao, ultimaPosicao);
